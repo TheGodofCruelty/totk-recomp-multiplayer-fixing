@@ -1,0 +1,9 @@
+{
+ "step.vr": "Setting up VR",
+ "phase.vr.download": "Downloading the OpenXR loader from Khronos",
+ "warn.vr_shortcut_failed": "The TotK VR shortcut could not be made: {detail}. The game still starts in VR with --vr; the next setup run tries again.",
+ "warn.vr_loader_kept": "An OpenXR loader is already in the install folder ({path}); the setup keeps it.",
+ "warn.vr_download_failed": "The OpenXR loader could not be downloaded from {url}: {detail}. Without it the game plays without VR; the next setup run tries again.",
+ "ui.vr": "Set up VR for SteamVR headsets (a TotK VR shortcut)",
+ "ui.vr_help": "Adds a TotK VR shortcut that starts the game in a SteamVR headset (third person, head-tracked 3D). On Windows it also downloads the OpenXR loader from Khronos's OpenXR SDK on GitHub, under the Apache 2.0 license (github.com/KhronosGroup/OpenXR-SDK-Source); on Linux the system's OpenXR loader is used. See docs/vr.md."
+}

@@ -1,0 +1,9 @@
+{
+ "step.vr": "VR 설정",
+ "phase.vr.download": "Khronos에서 OpenXR 로더를 다운로드하는 중",
+ "warn.vr_shortcut_failed": "TotK VR 바로 가기를 만들 수 없습니다: {detail}. --vr로 실행하면 게임은 여전히 VR로 시작됩니다. 다음 설치 실행 때 다시 시도합니다.",
+ "warn.vr_loader_kept": "설치 폴더에 이미 OpenXR 로더가 있습니다({path}). 설치 프로그램은 그대로 둡니다.",
+ "warn.vr_download_failed": "{url}에서 OpenXR 로더를 다운로드할 수 없습니다: {detail}. 로더가 없으면 게임은 VR 없이 실행됩니다. 다음 설치 실행 때 다시 시도합니다.",
+ "ui.vr": "SteamVR 헤드셋용 VR 설정 (TotK VR 바로 가기)",
+ "ui.vr_help": "SteamVR 헤드셋에서 게임을 시작하는 TotK VR 바로 가기를 추가합니다(3인칭, 머리 추적 3D). Windows에서는 GitHub의 Khronos OpenXR SDK에서 Apache 2.0 라이선스로 OpenXR 로더도 다운로드합니다(github.com/KhronosGroup/OpenXR-SDK-Source). Linux에서는 시스템의 OpenXR 로더를 사용합니다. docs/vr.md를 참고하세요."
+}

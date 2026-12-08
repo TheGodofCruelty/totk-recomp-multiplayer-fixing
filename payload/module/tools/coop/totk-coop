@@ -1,0 +1,4 @@
+#!/bin/sh
+# totk-coop: play the co-op save (tools/coop/coop_play.py --help), with this setup's own Python.
+here=$(cd "$(dirname "$0")" && pwd)
+exec "$here/python/bin/python3" -I "$here/tools/coop/coop_play.py" "$@"

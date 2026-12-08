@@ -1,0 +1,3 @@
+# files of the upstream setup the add-on setup does not have
+runtime/libtotkrt-v2.a
+runtime/libtotkrt.a

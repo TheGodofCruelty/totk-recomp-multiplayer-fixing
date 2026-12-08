@@ -1,0 +1,9 @@
+{
+ "step.vr": "Configurando la RV",
+ "phase.vr.download": "Descargando el cargador OpenXR de Khronos",
+ "warn.vr_shortcut_failed": "No se pudo crear el acceso directo TotK VR: {detail}. El juego sigue iniciándose en RV con --vr; la próxima ejecución de la instalación lo intentará de nuevo.",
+ "warn.vr_loader_kept": "Ya hay un cargador OpenXR en la carpeta de instalación ({path}); la instalación lo conserva.",
+ "warn.vr_download_failed": "No se pudo descargar el cargador OpenXR desde {url}: {detail}. Sin él, el juego funciona sin RV; la próxima ejecución de la instalación lo intentará de nuevo.",
+ "ui.vr": "Configurar la RV para visores SteamVR (un acceso directo TotK VR)",
+ "ui.vr_help": "Añade un acceso directo TotK VR que inicia el juego en un visor SteamVR (tercera persona, 3D con seguimiento de la cabeza). En Windows también descarga el cargador OpenXR del OpenXR SDK de Khronos en GitHub, bajo la licencia Apache 2.0 (github.com/KhronosGroup/OpenXR-SDK-Source); en Linux se usa el cargador OpenXR del sistema. Consulta docs/vr.md."
+}

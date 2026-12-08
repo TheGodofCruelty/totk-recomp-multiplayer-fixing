@@ -1,0 +1,5 @@
+#!/bin/sh
+# totk-coop-launcher: since TASK-163 the TotK Recomp Launcher (./totk-recomp-launcher, tools/launcher/recomp_launcher.py);
+# kept for menu entries and scripts that still name this file.
+here=$(cd "$(dirname "$0")" && pwd)
+exec "$here/python/bin/python3" -I "$here/tools/launcher/recomp_launcher.py" "$@"

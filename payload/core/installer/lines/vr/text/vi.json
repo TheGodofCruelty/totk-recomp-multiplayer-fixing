@@ -1,0 +1,9 @@
+{
+ "step.vr": "Thiết lập VR",
+ "phase.vr.download": "Đang tải trình nạp OpenXR từ Khronos",
+ "warn.vr_shortcut_failed": "Không tạo được lối tắt TotK VR: {detail}. Trò chơi vẫn khởi động trong VR với --vr; lần chạy trình cài đặt tiếp theo sẽ thử lại.",
+ "warn.vr_loader_kept": "Thư mục cài đặt đã có một trình nạp OpenXR ({path}); trình cài đặt giữ nguyên nó.",
+ "warn.vr_download_failed": "Không tải được trình nạp OpenXR từ {url}: {detail}. Không có nó, trò chơi chạy không có VR; lần chạy trình cài đặt tiếp theo sẽ thử lại.",
+ "ui.vr": "Thiết lập VR cho kính SteamVR (lối tắt TotK VR)",
+ "ui.vr_help": "Thêm lối tắt TotK VR để khởi động trò chơi trong kính SteamVR (góc nhìn thứ ba, 3D theo chuyển động đầu). Trên Windows, nó cũng tải trình nạp OpenXR từ OpenXR SDK của Khronos trên GitHub, theo giấy phép Apache 2.0 (github.com/KhronosGroup/OpenXR-SDK-Source); trên Linux dùng trình nạp OpenXR của hệ thống. Xem docs/vr.md."
+}

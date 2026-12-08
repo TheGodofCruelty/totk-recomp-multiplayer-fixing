@@ -1,0 +1,9 @@
+{
+ "step.vr": "Configurando o VR",
+ "phase.vr.download": "Baixando o carregador OpenXR da Khronos",
+ "warn.vr_shortcut_failed": "Não foi possível criar o atalho TotK VR: {detail}. O jogo ainda inicia em VR com --vr; a próxima execução da instalação tentará de novo.",
+ "warn.vr_loader_kept": "Já existe um carregador OpenXR na pasta de instalação ({path}); a instalação o mantém.",
+ "warn.vr_download_failed": "Não foi possível baixar o carregador OpenXR de {url}: {detail}. Sem ele o jogo roda sem VR; a próxima execução da instalação tentará de novo.",
+ "ui.vr": "Configurar VR para headsets SteamVR (um atalho TotK VR)",
+ "ui.vr_help": "Adiciona um atalho TotK VR que inicia o jogo em um headset SteamVR (terceira pessoa, 3D com rastreamento da cabeça). No Windows também baixa o carregador OpenXR do OpenXR SDK da Khronos no GitHub, sob a licença Apache 2.0 (github.com/KhronosGroup/OpenXR-SDK-Source); no Linux é usado o carregador OpenXR do sistema. Veja docs/vr.md."
+}

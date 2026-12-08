@@ -1,0 +1,9 @@
+{
+ "step.vr": "VR einrichten",
+ "phase.vr.download": "Den OpenXR-Loader von Khronos herunterladen",
+ "warn.vr_shortcut_failed": "Die Verknüpfung TotK VR konnte nicht angelegt werden: {detail}. Mit --vr startet das Spiel trotzdem in VR; der nächste Setup-Lauf versucht es erneut.",
+ "warn.vr_loader_kept": "Im Installationsordner liegt bereits ein OpenXR-Loader ({path}); das Setup behält ihn.",
+ "warn.vr_download_failed": "Der OpenXR-Loader konnte nicht von {url} heruntergeladen werden: {detail}. Ohne ihn läuft das Spiel ohne VR; der nächste Setup-Lauf versucht es erneut.",
+ "ui.vr": "VR für SteamVR-Headsets einrichten (eine Verknüpfung TotK VR)",
+ "ui.vr_help": "Legt eine Verknüpfung TotK VR an, die das Spiel in einem SteamVR-Headset startet (Third Person, kopfgesteuertes 3D). Unter Windows lädt es außerdem den OpenXR-Loader aus Khronos’ OpenXR SDK auf GitHub herunter, unter der Apache-2.0-Lizenz (github.com/KhronosGroup/OpenXR-SDK-Source); unter Linux wird der OpenXR-Loader des Systems benutzt. Siehe docs/vr.md."
+}

@@ -1,0 +1,11 @@
+#!/bin/sh
+# totk-coop-server-app (TASK-143): the co-op server app. This folder is portable: the server program (totk-coop-server), the
+# window (coop_server_view.py --app), its settings (server.json) and the world (world/) all live here; copy the folder anywhere.
+# Python: the system python3 when it has Tk, else a setup's own Python (this folder = <setup>/server).
+here=$(cd "$(dirname "$0")" && pwd)
+py=python3
+if ! python3 -c 'import tkinter' >/dev/null 2>&1; then
+  if [ -x "$here/../python/bin/python3" ]; then py="$here/../python/bin/python3"
+  else echo "totk-coop-server-app: needs python3 with tkinter (Arch: tk, Fedora: python3-tkinter, Debian: python3-tk)" >&2; exit 1; fi
+fi
+exec "$py" -I "$here/coop_server_view.py" --app --folder "$here" "$@"

@@ -1,0 +1,9 @@
+{
+ "step.vr": "VR instellen",
+ "phase.vr.download": "De OpenXR-loader van Khronos downloaden",
+ "warn.vr_shortcut_failed": "De snelkoppeling TotK VR kon niet worden gemaakt: {detail}. Met --vr start het spel toch in VR; de volgende keer dat de setup draait, wordt het opnieuw geprobeerd.",
+ "warn.vr_loader_kept": "Er staat al een OpenXR-loader in de installatiemap ({path}); de setup laat die staan.",
+ "warn.vr_download_failed": "De OpenXR-loader kon niet worden gedownload van {url}: {detail}. Zonder loader speelt het spel zonder VR; de volgende keer dat de setup draait, wordt het opnieuw geprobeerd.",
+ "ui.vr": "VR instellen voor SteamVR-headsets (een snelkoppeling TotK VR)",
+ "ui.vr_help": "Voegt een snelkoppeling TotK VR toe die het spel start in een SteamVR-headset (derde persoon, 3D dat het hoofd volgt). Op Windows downloadt het ook de OpenXR-loader uit de OpenXR SDK van Khronos op GitHub, onder de Apache 2.0-licentie (github.com/KhronosGroup/OpenXR-SDK-Source); op Linux wordt de OpenXR-loader van het systeem gebruikt. Zie docs/vr.md."
+}

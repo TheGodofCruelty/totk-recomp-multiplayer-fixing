@@ -1,0 +1,9 @@
+{
+ "step.vr": "VR の設定",
+ "phase.vr.download": "Khronos から OpenXR ローダーをダウンロードしています",
+ "warn.vr_shortcut_failed": "TotK VR ショートカットを作成できませんでした: {detail}。--vr を付ければゲームは VR で起動します。次回のセットアップ実行時に再試行します。",
+ "warn.vr_loader_kept": "インストール先フォルダーには既に OpenXR ローダーがあります ({path})。セットアップはそれを残します。",
+ "warn.vr_download_failed": "OpenXR ローダーを {url} からダウンロードできませんでした: {detail}。ローダーがないとゲームは VR なしで動作します。次回のセットアップ実行時に再試行します。",
+ "ui.vr": "SteamVR ヘッドセット用に VR を設定する (TotK VR ショートカット)",
+ "ui.vr_help": "SteamVR ヘッドセットでゲームを起動する TotK VR ショートカットを追加します (三人称視点、頭の動きに追従する 3D)。Windows では、GitHub 上の Khronos の OpenXR SDK から Apache 2.0 ライセンスのもとで OpenXR ローダーもダウンロードします (github.com/KhronosGroup/OpenXR-SDK-Source)。Linux ではシステムの OpenXR ローダーを使います。詳しくは docs/vr.md をご覧ください。"
+}

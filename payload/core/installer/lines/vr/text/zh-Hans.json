@@ -1,0 +1,9 @@
+{
+ "step.vr": "设置 VR",
+ "phase.vr.download": "从 Khronos 下载 OpenXR 加载器",
+ "warn.vr_shortcut_failed": "无法创建 TotK VR 快捷方式：{detail}。使用 --vr 仍可在 VR 中启动游戏；下次运行安装程序时会重试。",
+ "warn.vr_loader_kept": "安装文件夹中已有 OpenXR 加载器（{path}）；安装程序将保留它。",
+ "warn.vr_download_failed": "无法从 {url} 下载 OpenXR 加载器：{detail}。没有它游戏将不使用 VR 运行；下次运行安装程序时会重试。",
+ "ui.vr": "为 SteamVR 头显设置 VR（TotK VR 快捷方式）",
+ "ui.vr_help": "添加一个 TotK VR 快捷方式，在 SteamVR 头显中启动游戏（第三人称，头部追踪的 3D）。在 Windows 上还会从 GitHub 上 Khronos 的 OpenXR SDK 下载 OpenXR 加载器，遵循 Apache 2.0 许可（github.com/KhronosGroup/OpenXR-SDK-Source）；在 Linux 上使用系统的 OpenXR 加载器。详见 docs/vr.md。"
+}

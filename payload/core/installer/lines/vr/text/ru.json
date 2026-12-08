@@ -1,0 +1,9 @@
+{
+ "step.vr": "Настройка VR",
+ "phase.vr.download": "Загрузка загрузчика OpenXR от Khronos",
+ "warn.vr_shortcut_failed": "Не удалось создать ярлык TotK VR: {detail}. Игра всё равно запускается в VR с --vr; следующий запуск установщика попробует снова.",
+ "warn.vr_loader_kept": "В папке установки уже есть загрузчик OpenXR ({path}); установщик его сохраняет.",
+ "warn.vr_download_failed": "Не удалось скачать загрузчик OpenXR с {url}: {detail}. Без него игра работает без VR; следующий запуск установщика попробует снова.",
+ "ui.vr": "Настроить VR для гарнитур SteamVR (ярлык TotK VR)",
+ "ui.vr_help": "Добавляет ярлык TotK VR, который запускает игру в гарнитуре SteamVR (вид от третьего лица, 3D с отслеживанием головы). В Windows также скачивается загрузчик OpenXR из OpenXR SDK от Khronos на GitHub по лицензии Apache 2.0 (github.com/KhronosGroup/OpenXR-SDK-Source); в Linux используется системный загрузчик OpenXR. Подробнее: docs/vr.md."
+}

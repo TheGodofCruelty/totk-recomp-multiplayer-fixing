@@ -1,0 +1,4 @@
+#!/bin/sh
+# totk-coop-server-view: the co-op server window (who is connected; tools/coop/coop_server_view.py --help), with this setup's own Python.
+here=$(cd "$(dirname "$0")" && pwd)
+exec "$here/python/bin/python3" -I "$here/tools/coop/coop_server_view.py" "$@"

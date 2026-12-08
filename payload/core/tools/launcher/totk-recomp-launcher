@@ -1,0 +1,5 @@
+#!/bin/sh
+# totk-recomp-launcher: the TotK Recomp Launcher window (profiles; Solo, and Host/Join with co-op; Launch in VR with VR;
+# tools/launcher/recomp_launcher.py --help), with this setup's own Python.
+here=$(cd "$(dirname "$0")" && pwd)
+exec "$here/python/bin/python3" -I "$here/tools/launcher/recomp_launcher.py" "$@"

@@ -1,0 +1,139 @@
+# Line coop (TASK-152): the co-op patch sets (coop, coopdrop, hithook), joined after recomp/patches-v143.txt by the installer.
+# Shared-world co-op (runtime/coop_target.c, coop_hooks.c): which player the host's enemies go for. Host functions on the
+# patch page +0x400..0x440 (and +0xda0/+0xdb0/+0xf20). They do nothing unless this game hosts (TOTK_COOP=host:) and another player is there.
+set coop     TOTK_COOP_PATCH     1
+site coop    main 43ae48 940099ae 94da93d6   # bl 0x461500 (a target record's refresh, every tick) -> page+0xda0
+site coop    main a70c20 97e7c238 94c1bc60   # bl 0x461500 (in its setter) -> page+0xda0
+site coop    main 461e88 aa0003f4 94d9f562   # mov x20, x0 (f_7000461e54: an actor's place, from a link to it; then x19 = x1, where it goes) -> page+0x410
+site coop    main 92a378 94000225 94c6d422   # bl 0x92ac0c (the point on a perceived thing an enemy looks at) -> page+0x400
+site coop    main 45c0b0 f9401816 94da0f40   # ldr x22, [x0, #0x30] (perception: what a sensor picked up) -> page+0xdb0
+site coop    main 45bb40 b9806268 94da0e38   # ldrsw x8, [x19, #0x60] (perception: after the sensors) -> page+0x420
+# Dying in co-op (runtime/coop.c coop_life_step): Link's life component f_70004400b0 takes a hit off the life word in an
+# exclusive loop (main+0x440420..0x440444: new = old - damage, then min(new, max - taken), 0 when negative).
+site coop    main 440424 4b08014d 94da7c03   # sub w13, w10, w8 (the life after a hit) -> page+0x430
+# Link's code asks for the Game Over event (descriptor main+0x36788a8, "DmF_SY_GameOver") once he is dead (bit 6 of the
+# halfword player+0x1458), then sets IsGameOverTrig on success (Saito, docs/notes/saito-death.md section 4).
+site coop    main 4c7b18 94996dad 94d85e4a   # bl 0x2b231cc (request an event) -> page+0x440
+site coop    main 43c7d4 94001ccd 94da8b1f   # bl 0x443b08 (an enemy's AI step, x0 = its BSA) -> page+0x450 (coop_hooks.c host_ai_step: TASK-046 AI sync, then 0x443b08)
+site coop    main 245654 9400472f 94e26787   # bl 0x257310 (an actor's pose from its rigid body, slot 50) -> page+0x470 (coop_hooks.c host_pose_sync: TASK-046, pinned Flux blocks drawn at the owner's pose)
+site coop    main 28b5fc 97ff2f45 94e14f9d   # bl 0x257310 (an actor's pose from its rigid body, slot 50) -> page+0x470 (coop_hooks.c host_pose_sync: TASK-046, pinned Flux blocks drawn at the owner's pose)
+site coop    main 2afaa54 975d722f 943f9287   # bl 0x257310 (an actor's pose from its rigid body, slot 50) -> page+0x470 (coop_hooks.c host_pose_sync: TASK-046, pinned Flux blocks drawn at the owner's pose)
+site coop    main 1b2837c 9402c6ea 947edc45   # bl 0x1bd9f24 (the button pick-up: the game's checks, then the pick-up) -> page+0x490 (coop_hooks.c host_item_pickup_checked: TASK-057, another player's item is claimed, not taken)
+site coop    main 1d33c7c 97fa98aa 9476ae05   # bl 0x1bd9f24 (the same, from the arrow pick-up) -> page+0x490 (TASK-057)
+site coop    main 42afb0 945eb442 94dad13c   # bl 0x1bd80b8 (fly-to-player collect, in the actor update) -> page+0x4a0 (coop_hooks.c host_item_pickup: TASK-057)
+site coop    main 1bda188 97fff7cc 947c14c6   # bl 0x1bd80b8 (baskets) -> page+0x4a0 (TASK-057)
+# TASK-057: the 7 calls of main+0x1b599ac (a container element let go into the world; Link's held items leave his CarryBox / ThrowBox here) -> page+0x4b0 (coop_hooks.c host_item_release)
+site coop    main 1b59624 940000e2 947e17a3   # bl 0x1b599ac -> page+0x4b0 (TASK-057)
+site coop    main 1b597f0 9400006f 947e1730   # bl 0x1b599ac -> page+0x4b0 (TASK-057)
+site coop    main 1b5a56c 97fffd10 947e13d1   # bl 0x1b599ac -> page+0x4b0 (TASK-057)
+site coop    main 1b5cdc8 97fff2f9 947e09ba   # bl 0x1b599ac -> page+0x4b0 (TASK-057)
+site coop    main 1b61470 97ffe14f 947df810   # bl 0x1b599ac -> page+0x4b0 (TASK-057)
+site coop    main 1b61624 97ffe0e2 947df7a3   # bl 0x1b599ac -> page+0x4b0 (TASK-057)
+site coop    main 1b61df4 97ffdeee 947df5af   # bl 0x1b599ac -> page+0x4b0 (TASK-057)
+site coop    main 89aa90 945ff6c0 94c91310   # bl 0x2098590 (a material from a pouch drop made: ring pouch+0x6f0) -> page+0x6d0 (coop_hooks.c host_item_dropped: TASK-130)
+site coop    main 89b370 945ff488 94c910d8   # bl 0x2098590 (a weapon/bow/shield dropped from the inventory made: ring pouch+0x808) -> page+0x6d0 (TASK-130)
+site coop    main 89d3d4 945fec6f 94c908bf   # bl 0x2098590 (a dropped Zonai capsule made) -> page+0x6d0 (TASK-130)
+site coop    main 45aa80 945c3a95 94da1318   # bl 0x1b694d4(equipComp, 1) in the worn piece's update 0x45a460: a requested drop of the equipped weapon/bow/shield -> page+0x6e0 (coop_hooks.c host_gear_dropped: TASK-130)
+site coop    main 1c2c4c0 97fcf405 947acc88   # bl 0x1b694d4(comp, 0): a weapon throw with no room, dropped instead -> page+0x6e0 (TASK-130)
+site coop    main 1b6a1d4 97fffcc0 947dd543   # bl 0x1b694d4(comp, 0): the same for the other classes -> page+0x6e0 (TASK-130)
+site coop    main 1ba9da4 910143e1 947cd5c7   # add x1, sp, #0x50 (before a Bright Bloom Seed's light is placed by bl 0x2ba758) -> page+0x4c0 (coop_hooks.c host_item_bloom: TASK-057, the light in every world)
+site coop    main 1b4b978 94001089 947e4ed6   # bl 0x1b4fb9c (inside the death request: a death accepted, once per actor) -> page+0x4d0 (coop_hooks.c host_item_died: TASK-057, a thrown item's burst in every world)
+site coop    main 43642c 94006bd9 94daa42d   # bl 0x451390 (a model's world matrices from its skeleton locals, in the actor job f_700041bb20) -> page+0x4e0 (coop_hooks.c host_world_calc: PROP-010 prototype, a remote player's copy takes its pose)
+site coop    main 245964 94001cb3 94e266e3   # bl 0x24cc30 (a model's world matrices, the copy of 0x451390 in the actor pass f_7000245030 <- 0xae2f60; gdb watchw: it writes a copy's world matrices) -> page+0x4f0 (coop_hooks.c host_world_calc2: PROP-010)
+site coop    main 1b6a300 97a7f514 947dd480   # bl 0x567750 in 0x1b6a290 (an equipment piece handed to physics when THROWN; x19 its component, [x19+0x18] the weapon; Fable static read 2026-11-29) -> page+0x500 (coop_hooks.c host_weapon_thrown: PROP-010, the thrower's game drives)
+site coop    main 67a370 bd4033e9 94d19478   # ldr s9, [sp, #0x30] in the battery display's per-frame step 0x67a284 (s8 amount, s9 capacity, x19 the AI node; its actor [[[x19+8]+8]+0x1f8]) -> page+0x550 (coop_hooks.c host_battery: PROP-010, a remote player's copy shows their cells)
+site coop    main 1bfbb20 94000049 947b8e80   # bl 0x1bfbc44 (a Shooter's launch: x0 shooter component, x1 shot info; the projectile's link at shot+0x20 after it) -> page+0x520 (coop_hooks.c host_shot: PROP-010, a projectile shot by Link's fused part is shared)
+site coop    main 1bf8ffc 94000b12 947b9949   # bl 0x1bfbc44 (a Shooter's launch: x0 shooter component, x1 shot info; the projectile's link at shot+0x20 after it) -> page+0x520 (coop_hooks.c host_shot: PROP-010, a projectile shot by Link's fused part is shared)
+site coop    main 1bfbc10 9400000d 947b8e44   # bl 0x1bfbc44 (a Shooter's launch: x0 shooter component, x1 shot info; the projectile's link at shot+0x20 after it) -> page+0x520 (coop_hooks.c host_shot: PROP-010, a projectile shot by Link's fused part is shared)
+site coop    main 1bf68ac 97ace7cf 947ba321   # bl 0x7307e8 in a Shootable's request sleep 0x1bf6840 (x0 the Shootable, actor [x0+0x18]: a projectile's flight ended) -> page+0x530 (coop_hooks.c host_shot_end: PROP-010)
+site coop    main 21ea2fc 978878a5 9463d491   # bl 0x408590 (log) in ChemicalBallShootModule's end by timer (x19 the module, its actor [[[x19+8]+8]+0x1f8]) -> page+0x540 (coop_hooks.c host_shot_why: PROP-010)
+site coop    main 21ea420 9788785c 9463d448   # bl 0x408590 (log) in ChemicalBallShootModule's end by range (x19 the module, its actor [[[x19+8]+8]+0x1f8]) -> page+0x540 (coop_hooks.c host_shot_why: PROP-010)
+site coop    main 21ea974 97887707 9463d2f3   # bl 0x408590 (log) in ChemicalBallShootModule's end by background hit (x19 the module, its actor [[[x19+8]+8]+0x1f8]) -> page+0x540 (coop_hooks.c host_shot_why: PROP-010)
+site coop    main 21eae88 978875c2 9463d1ae   # bl 0x408590 (log) in ChemicalBallShootModule's end by attack hit (x19 the module, its actor [[[x19+8]+8]+0x1f8]) -> page+0x540 (coop_hooks.c host_shot_why: PROP-010)
+site coop    main 1d677a4 97eebc23 9475df77   # bl 0x1916830 (Ultrahand's glue finalise 0x1d67060: the joint) -> page+0x580 (coop_hooks.c host_glue_made: PROP-011, the same bond in every game)
+site coop    main 1d67750 9430d8e7 9475df90   # bl 0x299daec (Ultrahand's glue finalise: rel from rbA x1, rbB x2, frameB x4 = B in A) -> page+0x590 (coop_hooks.c host_glue_frames: PROP-011)
+site coop    main 1d67a78 9430d81d 9475dec6   # bl 0x299daec (the finalise's other two bond set-ups: soft-bond frame / two frames) -> page+0x590 (PROP-011)
+site coop    main 1d67ac8 9430d809 9475deb2   # bl 0x299daec (the finalise's other two bond set-ups: soft-bond frame / two frames) -> page+0x590 (PROP-011)
+site coop    main 455f98 94627d4f 94da2582   # bl 0x1cf54d4 (remove one joint: x1 the joint, w2 destroy) -> page+0x5a0 (coop_hooks.c host_glue_unbond: PROP-011, unglue in every game)
+site coop    main 1b8d164 9405a0dc 947d490f   # bl 0x1cf54d4 (remove one joint: x1 the joint, w2 destroy) -> page+0x5a0 (coop_hooks.c host_glue_unbond: PROP-011, unglue in every game)
+site coop    main 1c0b00c 9403a932 947b5165   # bl 0x1cf54d4 (remove one joint: x1 the joint, w2 destroy) -> page+0x5a0 (coop_hooks.c host_glue_unbond: PROP-011, unglue in every game)
+site coop    main 1c0b31c 9403a86e 947b50a1   # bl 0x1cf54d4 (remove one joint: x1 the joint, w2 destroy) -> page+0x5a0 (coop_hooks.c host_glue_unbond: PROP-011, unglue in every game)
+site coop    main 1c0b808 9403a733 947b4f66   # bl 0x1cf54d4 (remove one joint: x1 the joint, w2 destroy) -> page+0x5a0 (coop_hooks.c host_glue_unbond: PROP-011, unglue in every game)
+site coop    main 25116ac 97df8f8a 945737bd   # bl 0x1cf54d4 (remove one joint: x1 the joint, w2 destroy) -> page+0x5a0 (coop_hooks.c host_glue_unbond: PROP-011, unglue in every game)
+site coop    main 1c05ce4 97f442d3 947b6627   # bl 0x1916830 (the generic bond call 0x1c05a98's joint; only noted while the mod applies another game's bond) -> page+0x580 (PROP-011)
+site coop    main a14354 aa0003f4 94c32c97   # mov x20, x0 (in 0xa14340, a joint/physics object destroyed; after x30 is saved) -> page+0x5b0 (coop_hooks.c host_glue_destroyed: PROP-011, a known glue joint destroyed by any path)
+site coop    main 4a3598 b9004668 94d8f00a   # str w8, [x19, #0x44] (the Zonai gear update 0x4a3500, just before cmp w0,#3: w0 = this frame's energy user, 1 = the player pays; x19 = gear) -> page+0x5c0 (coop_hooks.c host_gear_user: a device another player switched on runs free here; a flag-setting cmp cannot be a site)
+site coop    main 4a458c f9001660 94d8ec11   # str x0, [x19, #0x28] (the same update's build path: the build's energy user, then b.ne 0x4a359c) -> page+0x5d0 (coop_hooks.c host_gear_user_build)
+site coop    main 32f110 f94002cb 94dec134   # ldr x11, [x22] (a build's update: x22 = build+0x878, its switch requests; then on/off/toggle to every device of the build) -> page+0x5e0 (coop_hooks.c host_dev_group: a glued group switched, in every game, the switcher pays)
+site coop    main 245c174 f941154a 945a0d1f   # ldr x10, [x10, #0x228] in a device's message handler 0x245c114 (x10 the device actor, x20 the message: +4 its type; a message it takes) -> page+0x5f0 (coop_hooks.c host_dev_msg: the game switched a device: on 0x6b510000 / off 0x6b510001 / toggle 0x6b510003)
+site coop    main a09bec 94000181 94c35661   # bl 0xa0a1f0(set, files, 0, count, cfg, ...) in the animation set builder 0xa093bc: x20 the AnimationComponent, cfg+0x18 the retarget table -> page+0x570 (coop_hooks.c host_anim_set: a cutscene's own animation retargeted for a character drawn as the player)
+site coop    main 4702c8 9452995a 94d9bca6   # bl 0x1916830(world, desc) in the receiver update 0x46fe60: an Autobuild bond's joint (x24 the request: frameA +0x30, frameB +0x60; x25 rbA, x26 rbB) -> page+0x560 (coop_hooks.c host_glue_made_ab: sent as glue like Ultrahand's)
+site coop    main 4b90c 940012f2 94ea4fb5   # bl 0x504d4 in the Banc loader 0x4b680: a map logic group (AiGroups entry) made -> page+0x7e0 (coop_hooks.c host_trg_group_new, TASK-175)
+site coop    main 4b968 940012db 94ea4f9e   # bl 0x504d4, the loader's second call -> page+0x7e0
+site coop    main 2aeac44 f9401000 943fd2eb   # ldr x0, [x0, #0x20] in the group destructor 0x2aeac28 (its sub-object: bindings, nodes, next) -> page+0x7f0 (host_trg_group_del)
+site coop    main 23f96fc 978b0c87 945b9841   # bl 0x6bc918 (ExecutePlayerParasailGlide enter: its actor) -> page+0x800 (TASK-177: glider open)
+site coop    main 23fa500 978b0906 945b94c4   # bl 0x6bc918 (its leave) -> page+0x810 (TASK-177: glider closed)
+site coop    main 9fa91c 940003c4 94c39339   # bl 0x9fb82c(node, on, 0) in the on/off node's decision 0x9fa28c: every device switch -> page+0x600 (coop_hooks.c host_dev_switch: a loose device's hit switch, which sends no message)
+site coop    main 65a3f0 940004c8 94d21488   # bl 0x65b710(this, arg) = BancLoadMgr::updateLoad in BancLoadMgr::update 0x65a3c0 (x0 the BancLoadMgr) -> page+0x610 (coop_hooks.c host_banc_update: the ground (map collision) around every other player's live area)
+site coop    main 3f8644 f940bbf3 94db9bf7   # ldr x19, [sp, #0x170] in the map layout build 0x3f1db0, after the GerudoChara pool ([sp+0x170] the icon builder, [sp+0x168] its heap) -> page+0x620 (coop_hooks.c host_mapdots_build: TASK-114, the other players' map dots made)
+site coop    main 894020 f9403c08 94c92e00   # ldr x8, [x0, #0x78] in the traveler manager update 0x893ff0, after its prologue (x0 the manager) -> page+0x820 (coop_hooks.c host_travelers: TASK-180, road NPCs and carriages placed as the world reference has them)
+site coop    main 5eaaf8 39410408 94d3d34e   # ldrb w8, [x0, #0x41] in the dragon manager update 0x5eaad0, after its prologue (x0 the manager) -> page+0x830 (coop_hooks.c host_dragons: TASK-180, the roaming dragons as the world reference has them)
+site coop    main 731244 f9480809 94ceb8fb   # ldr x9, [x0, #0x1010] in the marker update 0x731220, after its prologue (x0 the icon builder; every map/minimap frame) -> page+0x630 (coop_hooks.c host_mapdots_frame: TASK-114, the dots placed)
+site coop    main 21cd7a0 17a67a16 146447a8   # b 0xb6bff8 = setTime(clock, 1, -1, s0) at the end of the event action EventTrigger_SetTime (ExecuteWmSetTime 0x248f1ac -> 0x21cd794; rests at a campfire, bed or inn, and some story flows) -> b page+0x640 (coop_hooks.c host_set_time: TASK-117, the game's setTime, then the rest for everyone)
+site coop    main 68ac90 94000502 94d15270   # bl 0x68c098(clock, ctx, commands) = the regular clock update in the WorldMgr update 0x68a970 -> bl page+0x650 (coop_hooks.c host_clock_update: TASK-117, the reference applies another player's rest with setTime on this thread, then the update)
+site coop    main 24f6f7c 97ee85cd 9457a1b9   # bl 0x20986b0 = the pouch add by name in the event action AddOrRemovePouchContent (node body 0x24f6b18, Num >= 1) -> bl page+0x660 (coop_hooks.c host_quest_pouch_add: TASK-121, what a quest pays, for the other players)
+site coop    main 253d658 97f16292 94568806   # bl 0x21960a0 = the rupee add in the event action IncreaseRupee (0x253d63c, its only caller) -> bl page+0x670 (coop_hooks.c host_quest_rupee_add: TASK-121)
+site coop    main 2506680 97d4f5c7 94576400   # bl 0x1a43d9c = the challenge manager's step change in the event action (ChallengeSystemActor ProgressChallengeStep) -> bl page+0x680 (coop_hooks.c host_quest_step_event: TASK-121, a quest Complete here)
+site coop    main 1f31ee0 97ec47af 946eb5ec   # bl 0x1a43d9c = the same in the Logic node TriggerChallengeSetStep -> bl page+0x690 (coop_hooks.c host_quest_step_logic: TASK-121)
+site coop    main 2506608 97a1b695 94576426   # bl 0xd7405c = the quest's record lookup in the event action's "already Complete" check (IsIgnoreCompletedChallenge) -> bl page+0x6a0 (coop_hooks.c host_quest_step_check: TASK-123, an event that tries to complete a quest Complete here already)
+site coop    main 2829d8 94000140 94e17336   # bl 0x282ed8 = the hand slot's pouch entry in the held-equipment -> pouch sync 0x282870 -> bl page+0x6b0 (coop_hooks.c host_equip_sync_slot: TASK-125, a hand mid-swap is not synced into its new slot)
+site coop    main 89c888 94021d26 94c90b8e   # bl 0x923d20 = Combined.IsValid = 1 at the icon capture's stamp (manager 0x896190) -> bl page+0x6c0 (coop_hooks.c host_icon_stamp: TASK-125, stamped only when the slot still has the captured names)
+site coop    main f24028 f9000115 94aeedc2   # str x21, [x8] = PlayerVirtualKeyHold in Link's input node 0xf23d70 (x21 this frame's Hold) -> page+0x730 (coop_pause.c coop_pause_player_hold: TASK-126, while a menu pauses his controller Link keeps the buttons he held)
+site coop    main 1b28320 97ffeeec 947edcf8   # bl 0x1b23ed0 = the target accepts the player's fuse request (message 0x09ab0034, handler 0x1b28254) -> bl page+0x700 (coop_hooks.c host_fuse_request: TASK-131, another player's item is claimed from its owner first)
+site coop    main 475c78 94021d51 94d9a6a6   # bl 0x4fd1bc = attachTo, a thing in the world becomes the weapon's fused part (attachment update 0x473ac0, state 3) -> bl page+0x710 (coop_hooks.c host_fuse_commit: TASK-131, gone from the other worlds)
+site coop    main 22da14 94000931 94e2c743   # bl 0x22fed8 (a climate's target weather, its only call, in the area weather update 0x22d964) -> page+0x720 (coop_hooks.c host_weather_target: TASK-133, the world reference's shown weather in every game)
+site coop    main 1c77bf8 97fffef0 94799ed2   # bl 0x1c777b8 (release a reserved drop: the AI's drop 0x1c77af8) -> page+0x740 (coop_hooks.c host_drop_release: TASK-137, a boulder's ores to the other players)
+site coop    main 1fa4468 97f34cd4 946cecb6   # bl 0x1c777b8 (a release that had to wait) -> page+0x740 (TASK-137)
+site coop    main 2587aa8 979edaf2 94555f2a   # bl 0xd3e670 (set a GameData String16 by name: the Game Over flow's EventSetEventResult writes Sequence_EventResult) -> page+0x750 (coop_hooks.c host_event_result: TASK-141, co-op Retry = map change to the save point, no save load)
+site coop    main eb5ac8 97e47a12 94b0a726   # bl 0x7d4310 (SeqOneShotRequestPause: its PauseType's hash) -> page+0x760 (coop_hooks.c host_seq_pause: TASK-141, the co-op Retry's second GameOverPause request dropped)
+site coop    main 22e146c 97e2491e 945ff8d9   # bl 0x1b738e4 (EventPlayerDie's drop step 0x22e13c0: drop the worn weapon, slot 0) -> page+0x7d0 (coop_hooks.c host_death_gear_drop: TASK-167, skipped in a co-op death)
+site coop    main 22e14cc 97e24906 945ff8c1   # bl 0x1b738e4 (EventPlayerDie's drop step 0x22e13c0: drop the worn shield, slot 4) -> page+0x7d0 (coop_hooks.c host_death_gear_drop: TASK-167, skipped in a co-op death)
+site coop    main 22e152c 97e248ee 945ff8a9   # bl 0x1b738e4 (EventPlayerDie's drop step 0x22e13c0: drop the worn bow, slot 3) -> page+0x7d0 (coop_hooks.c host_death_gear_drop: TASK-167, skipped in a co-op death)
+site coop    main 278e2c4 97d5d0c7 944d452b   # bl 0x1d025e0(actor) = can Link throw a material (ThrowBox item ready, R held, latch [P+0x28] bit 8 clear) -> page+0x770 (coop_pause.c coop_pause_can_throw_material: TASK-146, "no" while a menu pauses Link's controller)
+site coop    main 278fcf4 97d5ca3b 944d3e9f   # bl 0x1d025e0 in SelectorPlayerSubSchedulerThrowWeapon's enter 0x278fcd0 -> page+0x770 (TASK-146)
+site coop    main 278fde0 97d5ca00 944d3e64   # bl 0x1d025e0 in SelectorPlayerSubSchedulerThrowWeapon's update 0x278fd2c (true -> ThrowMaterial) -> page+0x770 (TASK-146)
+site coop    main 4c8d2c 321e014a 94d85a95   # orr w10, w10, #4 (Link's player update 0x4c2bbc: a made, unused ThrowBox -> pouch+0x1e64 |= 4, the pouch settles/empties it at 0x899bd8; x8 pouch, x9 0x1e64) -> page+0x780 (coop_pause.c coop_pause_throwbox_tidy: TASK-146, not while a menu pauses Link's controller)
+site coop    main 446040 9400544e 94da65d4   # bl 0x45b178(P) (the strip's GameData bools 0x16fe5c99 / 0x2f03cd3e / 0xf50e990f -> P+0xb00 bits 22 / 21 / 23, then cleared) -> page+0x790 (coop_pause.c coop_pause_strip_signals: TASK-146, waits while a menu pauses Link's controller)
+site coop    main 1a57148 97ffed00 94822196   # bl 0x1a52548 (the hit gate in the Tg pass 0x1a56930, every non-player target: [x2] attacker, x3 attack sensor, [x5] target; w0 1 = hit) -> page+0x7a0 (coop_hooks.c host_hit_gate: TASK-134, a display copy's attacks refused)
+site coop    main 1a57178 97fffc7a 9482218e   # bl 0x1a56360 (the hit record fill after the gate: x0 the record slot) -> page+0x7b0 (coop_hooks.c host_hit_fill: TASK-134, our arrow's hit on another player's figure sent to them)
+site coop    main 1b769bc 9400087d 947da381   # bl 0x1b78bb0(eu) in Link's bow shot 0x1b76274 (after a shot was made: its bookkeeping, writes GameData 0x90b81999) -> page+0x7c0 (coop_hooks.c host_after_shot: TASK-134, skipped for a figure's shot)
+site coop    main 2791910 94000174 944d3778   # bl 0x2791ee0 = SelectorPouchPlayer's pouch change check + re-equip of its own actor (execute 0x27918e0) -> bl page+0x6f0 (coop_hooks.c host_pouch_player_sync: TASK-131, skipped for another player's figure, whose gear comes from that player)
+site coop    main 3d4484 d63f0100 94dc2c23   # blr x8 (the create job 0x3d4210's virtual +0x58 = 0x62e910: an actor made, x2+0x70 its creator) -> page+0x510 (coop_hooks.c host_actor_created: TASK-088, things made during play paired or copied)
+
+# The drop spawner hook (runtime/coop_drops.c, TASK-150: moved out of the qol set, which the public add-on does not carry):
+# the host calls the spawner itself, then shares the ores a deposit or boulder dropped (TASK-137); Saito QoL, when built in,
+# wraps it to change the rolled list (multipliers, swaps) and put it back. Host function on the patch page +0xe30.
+set coopdrop TOTK_COOP_DROPS     1
+site coopdrop main 1c77c78 940000fa 9479a06e   # bl 0x1c78060 (drop spawner) -> page+0xe30: spawn (QoL: changed list), share ores
+site coopdrop main 1c77dc0 940000a8 9479a01c   # bl 0x1c78060 (drop spawner) -> page+0xe30
+
+# Cave / well environment-mask ring (2026-12-05 loading-screen hang; RE in comms/2026-12-05-0905-saito-to-lead-hotfix-envmask-ring.md). The engine's
+# environment-mask manager (init main+0xb79380, [[[main+0x395dc78]]+0x128]+0xa00) keeps every registered CaveRef component
+# (factory 0xdce62c) in a ring of 32 (cap +0xd0, buffer +0xd8, write +0xe0, read +0xe4) that its update 0xa6e78 drains and
+# re-fills each frame through a temp list of 32 (+0xe8/+0xf0), dropping anything past 32. A dropped or never-queued cave never
+# gets bit 5 ("released") in +0x68, so its delete check 0x1b2f274 -> 0x1ec7308 waits for good: the cave stays in state 7 and the
+# next UnloadBanc SeqExecuteDeleteAllActor (0xea8aec) hangs the loading screen. Other players' live-area centres keep their
+# caves alive too, so 2+ players pass 32 (e.g. 14 around Link + 23 around a player in Central Hyrule).
+# Ring and temp list -> 512 (all 256 placed caves/wells + the one 0x69f7d8 entry, power of two; every reader takes +0xd0):
+site coop    main b79584 52800415 52804015   # mov w21, #0x20 (ring capacity) -> #0x200
+site coop    main b79590 52802001 52820001   # mov w1, #0x100 (ring bytes, 8 per entry) -> #0x1000
+site coop    main b795c8 52800401 52804001   # mov w1, #0x20 (temp list entries) -> #0x200
+# CaveRef init (vt+0x50 0xe203a4, inlined push at 0xe21200): with the ring full it skipped the push but still marked the
+# component registered (+0xc0 = 0, +0xc8 = 1), so its delete waited for a release that can never come. Skip the marking too:
+# such a cave has no environment mask until a reload but can always be deleted (+0xc0/+0xc8 are 0 from the constructor).
+site coop    main e2122c 540001ca 5400022a   # b.ge 0xe21264 (ring full) -> b.ge 0xe21270 (past the registered marks)
+
+# Duels (coop_duel.c, hit_hook.c; ported from separate-worlds-final): Link's damage step hands its hit list to
+# main+0x315dd4; the hook may add another player's strike first. Switched on only with TOTK_COOP_DUEL=1.
+set hithook  TOTK_HIT_HOOK       0
+site hithook main 2fa954 94006d20 94df9573   # bl 0x315dd4 -> bl page+0xf20 (coop_hooks.c host_hit: the strike, then 0x315dd4)

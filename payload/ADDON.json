@@ -1,0 +1,12 @@
+{
+ "name": "TotK Recomp Multiplayer",
+ "module": "coop",
+ "version": "1.1.5",
+ "core": 5,
+ "commit": "0ad38b1a",
+ "os": "windows",
+ "upstream": {
+  "version": "0.5.2+a08476d1",
+  "url": "https://github.com/valentderah/totk-pc-recomp/releases/tag/v0.5.2"
+ }
+}
